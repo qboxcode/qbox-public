@@ -33,7 +33,6 @@
 #include <iomanip>
 #include <bitset>
 #include <algorithm>
-#include "VectorLess.h"
 
 #include "ExchangeOperator.h"
 #include "Bisection.h"
@@ -1120,8 +1119,8 @@ double ExchangeOperator::compute_exchange_at_gamma_(const Wavefunction &wf,
           index[j] = j;
 
         // Create function object for comparison of degree
-        VectorLess<int> degree_less(degree);
-        sort(index.begin(), index.end(), degree_less);
+        sort(index.begin(), index.end(),
+          [&](const int& i1, const int& i2) { return index[i1] < index[i2]; } );
         // At this point degree[index[i]] <= degree[index[j]] if i < j
         for ( int i = 0; i < index.size()-1; i++ )
           assert(degree[index[i]] <= degree[index[i+1]]);

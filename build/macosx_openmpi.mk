@@ -21,7 +21,7 @@
  SCALAPACKDIR=$(HOME)/software/scalapack/scalapack-2.2.2
  LAPACKDIR=$(HOME)/software/lapack/lapack-3.10.0
 # gfortran library link
- GCCDIR=/usr/local/Cellar/gcc/15.2.0_1/lib/gcc/current
+ GCCDIR=/usr/local/Cellar/gcc/16.2.0/lib/gcc/current
 
  PLTOBJECTS = readTSC.o
 
@@ -33,7 +33,7 @@
              -DAPP_NO_THREADS -DXML_USE_NO_THREADS -DUSE_XERCES -DXERCESC_3 \
              -DSCALAPACK -DUSE_UUID
 
- CXXFLAGS= -g -O3 -D$(PLT) $(INCLUDE) $(PLTFLAGS) $(DFLAGS)
+ CXXFLAGS= -g -O3 -Wunused -D$(PLT) $(INCLUDE) $(PLTFLAGS) $(DFLAGS)
 
  LIBPATH = -L$(SCALAPACKDIR) -L$(LAPACKDIR) -L$(GCCDIR)
 

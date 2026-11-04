@@ -117,7 +117,6 @@ void SampleStepper::compute_sigma(void)
   // compute kinetic contribution to stress using velocities at time t0
   for ( int is = 0; is < s_.atoms.atom_list.size(); is++ )
   {
-    int i = 0;
     double mass = s_.atoms.species_list[is]->mass() * 1822.89;
     for ( int ia = 0; ia < s_.atoms.atom_list[is].size(); ia++ )
     {
@@ -133,8 +132,6 @@ void SampleStepper::compute_sigma(void)
       sigma_kin[3] += mass * vx * vy;
       sigma_kin[4] += mass * vy * vz;
       sigma_kin[5] += mass * vx * vz;
-
-      i += 3;
     }
   }
   sigma_kin /= s_.wf.cell().volume();

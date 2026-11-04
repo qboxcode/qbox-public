@@ -182,10 +182,7 @@ void BOSampleStepper::step(int niter)
   Wavefunction& wf = s_.wf;
   Wavefunction*& wfv = s_.wfv;
   const bool onpe0 = MPIdata::onpe0();
-  const Context& sd_ctxt = wf.sd_context();
-
   const int nspin = wf.nspin();
-
   const double dt = s_.ctrl.dt;
 
   const string wf_dyn = s_.ctrl.wf_dyn;

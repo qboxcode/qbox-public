@@ -101,7 +101,6 @@ class BisectionCmd : public Cmd
                << " threshold=" << epsilon << endl;
 
           // print localization vectors and overlaps
-          int sum = 0;
           const int nst = localization.size();
           for ( int i = 0; i < nst; i++ )
           {
@@ -116,7 +115,6 @@ class BisectionCmd : public Cmd
                  << bitset<30>(localization[i])
                  << " size: " << bisection.size(i)
                  << " overlaps: " << count << endl;
-            sum += count;
           }
           cout << " Bisection: total size:    ispin=" << wf.isp_global(isp_loc)
                << ": " << bisection.total_size() << endl;

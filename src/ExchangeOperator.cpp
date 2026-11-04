@@ -374,10 +374,13 @@ void ExchangeOperator::cell_moved(void)
 double ExchangeOperator::compute_exchange_for_general_case_
   (const Wavefunction& wf, Wavefunction* dwf, bool compute_stress)
 {
+  // initialize total exchange energy
+  double exchange_sum = 0.0;
 
   cout << "ExchangeOperator:: general kpoints not implemented" << endl;
   assert(false);
 
+#if 0
   Timer tm;
   tm.start();
 
@@ -390,10 +393,6 @@ double ExchangeOperator::compute_exchange_for_general_case_
   const double spinFactor = 0.5 * nspin;
   const double exfac = - ( 4.0 * M_PI / omega ) * spinFactor;
 
-  // initialize total exchange energy
-  double exchange_sum = 0.0;
-
-#if 0
   // initialize stress
   sigma_exhf_ = 0.0;
 
@@ -998,8 +997,6 @@ double ExchangeOperator::compute_exchange_at_gamma_(const Wavefunction &wf,
 
   for ( int isp_loc = 0; isp_loc < wfc_.nsp_loc(); ++isp_loc )
   {
-    const int ispin = wf.isp_global(isp_loc);
-
     SlaterDet& sd = *(wfc_.sd(isp_loc,0));
     ComplexMatrix& c = sd.c();
     const int nst = sd.nst();

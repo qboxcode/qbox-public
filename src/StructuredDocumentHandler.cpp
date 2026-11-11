@@ -16,8 +16,6 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
-#if USE_XERCES
-
 #include <xercesc/util/XMLUniDefs.hpp>
 #include <xercesc/sax2/Attributes.hpp>
 #include "StructuredDocumentHandler.h"
@@ -62,13 +60,11 @@ void StructuredDocumentHandler::startElement(const XMLCh* const uri,
 #ifndef XERCES_VERSION_MAJOR
 #error "XERCES_VERSION_MAJOR not defined"
 #endif
-#if XERCES_VERSION_MAJOR > 2
+#if XERCES_VERSION_MAJOR < 3
+#error "XERCES_VERSION_MAJOR < 3"
+#endif
 void StructuredDocumentHandler::characters(const XMLCh* const chars,
   const XMLSize_t length)
-#else
-void StructuredDocumentHandler::characters(const XMLCh* const chars,
-  const unsigned int length)
-#endif
 {
 #if TIMING
   Timer tm;
@@ -122,10 +118,10 @@ void StructuredDocumentHandler::endDocument() {}
 
 ////////////////////////////////////////////////////////////////////////////////
 void StructuredDocumentHandler::ignorableWhitespace( const   XMLCh* const chars,
-  const  unsigned int length) {}
+  const  XMLSize_t length) {}
 
 ////////////////////////////////////////////////////////////////////////////////
-void StructuredDocumentHandler::processingInstruction(const  XMLCh* const target,
+void StructuredDocumentHandler::processingInstruction(const XMLCh* const target,
   const XMLCh* const data) {}
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -159,7 +155,7 @@ void StructuredDocumentHandler::warning(const SAXParseException& e)
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-void StructuredDocumentHandler::unparsedEntityDecl(const     XMLCh* const name,
+void StructuredDocumentHandler::unparsedEntityDecl(const XMLCh* const name,
   const   XMLCh* const publicId, const   XMLCh* const systemId,
   const   XMLCh* const notationName)
 {
@@ -172,5 +168,3 @@ void StructuredDocumentHandler::notationDecl(const   XMLCh* const name,
 {
     // Not used at this time
 }
-
-#endif

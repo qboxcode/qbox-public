@@ -16,8 +16,8 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef WavefunctionHANDLER_H
-#define WavefunctionHANDLER_H
+#ifndef WAVEFUNCTIONHANDLER_H
+#define WAVEFUNCTIONHANDLER_H
 
 #include "StructureHandler.h"
 #include "UnitCell.h"
@@ -46,24 +46,24 @@ class WavefunctionHandler : public StructureHandler
 
   // Start of the root element in the structure being handled
   virtual void startElement(const XMLCh* const uri,const XMLCh* const localname,
-      const XMLCh* const qname, const Attributes& attributes);
+      const XMLCh* const qname, const Attributes& attributes) override;
 
   // End of the root element in the structure being handled
   virtual void endElement(const XMLCh* const uri, const XMLCh* const localname,
-      const XMLCh* const qname, std::string& content);
+      const XMLCh* const qname, std::string& content) override;
 
   // start a subhandler
   virtual StructureHandler* startSubHandler(const XMLCh* const uri,
     const XMLCh* const localname, const XMLCh* const qname,
-    const Attributes& attributes);
+    const Attributes& attributes) override;
 
   // end a subhandler
   virtual void endSubHandler(const XMLCh* const uri,
     const XMLCh* const localname, const XMLCh* const qname,
-    const StructureHandler* const subHandler);
+    const StructureHandler* const subHandler) override;
 
   WavefunctionHandler(Wavefunction& wf, DoubleMatrix& gfdata,
     int& current_gfdata_pos);
-  ~WavefunctionHandler();
+  ~WavefunctionHandler() override;
 };
 #endif

@@ -40,23 +40,23 @@ class SampleHandler : public StructureHandler
 
   // Start of the root element in the structure being handled
   virtual void startElement(const XMLCh* const uri,const XMLCh* const localname,
-      const XMLCh* const qname, const Attributes& attributes);
+      const XMLCh* const qname, const Attributes& attributes) override;
 
   // End of the root element in the structure being handled
   virtual void endElement(const XMLCh* const uri, const XMLCh* const localname,
-      const XMLCh* const qname, std::string& content);
+      const XMLCh* const qname, std::string& content) override;
 
   // start a subhandler
   virtual StructureHandler* startSubHandler(const XMLCh* const uri,
     const XMLCh* const localname, const XMLCh* const qname,
-    const Attributes& attributes);
+    const Attributes& attributes) override;
 
   // end a subhandler
   virtual void endSubHandler(const XMLCh* const uri,
     const XMLCh* const localname, const XMLCh* const qname,
-    const StructureHandler* const subHandler);
+    const StructureHandler* const subHandler) override;
 
   SampleHandler(Sample& s, DoubleMatrix& gfdata);
-  ~SampleHandler();
+  ~SampleHandler() override;
 };
 #endif

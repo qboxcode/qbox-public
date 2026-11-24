@@ -338,7 +338,7 @@ double MLWFTransform::spread2(int i, int j) const
 ////////////////////////////////////////////////////////////////////////////////
 double MLWFTransform::spread2(int i) const
 {
-  assert(i>=0 & i<sd_.nst());
+  assert(i>=0 && i<sd_.nst());
   return spread2(i,0) + spread2(i,1) + spread2(i,2);
 }
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 #
 # mkvext.py: generate a potential file vext.xml
 #
@@ -46,19 +46,18 @@ for k in range(n[2]):
       v.append(f(float(x),float(y),float(z)))
       #print x,y,z,f(float(x),float(y),float(z))
 
-print '<?xml version="1.0" encoding="UTF-8"?>'
-print '<fpmd:function3d xmlns:fpmd="http://www.quantum-simulation.org/ns/fpmd/fpmd-1.0"'
-print ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
-print ' xsi:schemaLocation="http://www.quantum-simulation.org/ns/fpmd/fpmd-1.0 function3d.xsd"'
-print ' name="delta_v">'
-print '<domain a="'+str(a[0])+" "+str(a[1])+" "+str(a[2])+'"'
-print '        b="'+str(b[0])+" "+str(b[1])+" "+str(b[2])+'"'
-print '        c="'+str(c[0])+" "+str(c[1])+" "+str(c[2])+'"/>'
-print '<grid nx="'+str(n[0])+'" ny="'+str(n[1])+'" nz="'+str(n[2])+'"/>'
-print '<grid_function type="double" nx="'+str(n[0])+'" ny="'+str(n[1])+'" nz="'+str(n[2])+'" encoding="base64">'
-# encode vector in base64
-str="".join(struct.pack('d',t) for t in v)
-s=base64.encodestring(str).strip()
-print s
-print '</grid_function>'
-print '</fpmd:function3d>'
+print('<?xml version="1.0" encoding="UTF-8"?>')
+print('<fpmd:function3d xmlns:fpmd="http://www.quantum-simulation.org/ns/fpmd/fpmd-1.0"')
+print(' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"')
+print(' xsi:schemaLocation="http://www.quantum-simulation.org/ns/fpmd/fpmd-1.0 function3d.xsd"')
+print(' name="delta_v">')
+print('<domain a="'+str(a[0])+" "+str(a[1])+" "+str(a[2])+'"')
+print('        b="'+str(b[0])+" "+str(b[1])+" "+str(b[2])+'"')
+print('        c="'+str(c[0])+" "+str(c[1])+" "+str(c[2])+'"/>')
+print('<grid nx="'+str(n[0])+'" ny="'+str(n[1])+'" nz="'+str(n[2])+'"/>')
+print('<grid_function type="double" nx="'+str(n[0])+'" ny="'+str(n[1])+'" nz="'+str(n[2])+'" encoding="base64">')
+raw_bytes = b"".join(struct.pack('d', t) for t in v)
+s = base64.encodebytes(raw_bytes).decode('ascii')
+print(s)
+print('</grid_function>')
+print('</fpmd:function3d>')

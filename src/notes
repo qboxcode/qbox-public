@@ -1,4 +1,17 @@
 --------------------------------------------------------------------------------
+rel1_79_1
+--------------------------------------------------------------------------------
+31cb92f Remove -DUSE_XERCES in Mac arch files
+d05eea9 Fix variable initialization in XMLGFPreprocessor
+9f01c60 Fix signature calculation in Matrix.cpp
+5197bb2 Simplify MLWF print format, remove spread2
+3cece7a Fix util/vext/mkvext.py for python3
+64bdef8 Fix assert typo in MLWFTransform.cpp
+c8cfdb0 Use override in Handler classes
+a877061 Use xerces3, override in StructuredDocumentHandler
+3a51be5 Update arch files on MacOS
+8450f9f Replace VectorLess with lambda expression
+--------------------------------------------------------------------------------
 rel1_79_0
 --------------------------------------------------------------------------------
 2cee63f Fix VectorLess syntax in VectorLess.h

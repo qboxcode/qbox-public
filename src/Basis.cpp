@@ -209,20 +209,6 @@ struct ptr_greater
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-template <class T>
-struct VectorLess
-{
-  // function object for indirect comparison of vector elements
-  public:
-  vector<T>& a_;
-  VectorLess(vector<T>& a) : a_(a) {};
-  bool operator() (int i, int j) const
-  {
-    return a_[i] < a_[j];
-  }
-};
-
-////////////////////////////////////////////////////////////////////////////////
 Basis::Basis(MPI_Comm comm, D3vector kpoint) : comm_(comm)
 {
   // Construct the default empty basis
@@ -675,8 +661,9 @@ void Basis::update_g(void)
     isort_loc[i] = i;
   }
 
-  VectorLess<double> g2_less(g2_);
-  sort(isort_loc.begin(), isort_loc.end(), g2_less);
+  sort(isort_loc.begin(), isort_loc.end(),
+       [&](const int& i1, const int& i2) { return g2_[i1] < g2_[i2]; } );
+
 #ifdef DEBUG
   for ( int i = 0; i < locsize; i++ )
   {

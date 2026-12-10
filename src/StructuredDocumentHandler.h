@@ -50,47 +50,45 @@ class StructuredDocumentHandler : public DefaultHandler
   StructuredDocumentHandler(StructureHandler* handler) :
     activeHandler(handler), contextDepth(0), nestingDepth(0) {}
 
-  ~StructuredDocumentHandler() {}
+  ~StructuredDocumentHandler() override {}
 
   // -----------------------------------------------------------------------
   //  Implementations of the SAX DocumentHandler interface
   // -----------------------------------------------------------------------
-  void startDocument();
-  void endDocument();
+  void startDocument() override;
+  void endDocument() override;
 
   void startElement(const XMLCh* const uri,const XMLCh* const localname,
-    const XMLCh* const qname, const Attributes& attributes);
+    const XMLCh* const qname, const Attributes& attributes) override;
 #ifndef XERCES_VERSION_MAJOR
 #error "XERCES_VERSION_MAJOR not defined"
 #endif
-#if XERCES_VERSION_MAJOR > 2
-  void characters(const XMLCh* const chars, const XMLSize_t length);
-#else
-  void characters(const XMLCh* const chars, const unsigned int length);
+#if XERCES_VERSION_MAJOR < 3
+#error "XERCES_VERSION_MAJOR < 3"
 #endif
+  void characters(const XMLCh* const chars, const XMLSize_t length) override;
   void endElement(const XMLCh* const uri, const XMLCh* const localname,
-                  const XMLCh* const qname);
+                  const XMLCh* const qname) override;
   void ignorableWhitespace(const XMLCh* const chars,
-    const unsigned int length);
+    const XMLSize_t length) override;
   void processingInstruction(const XMLCh* const target,
-       const XMLCh* const data);
+       const XMLCh* const data) override;
 
   // -----------------------------------------------------------------------
   //  Implementations of the SAX ErrorHandler interface
   // -----------------------------------------------------------------------
-  void warning(const SAXParseException& exception);
-  void error(const SAXParseException& exception);
-  void fatalError(const SAXParseException& exception);
+  void warning(const SAXParseException& exception) override;
+  void error(const SAXParseException& exception) override;
+  void fatalError(const SAXParseException& exception) override;
 
   // -----------------------------------------------------------------------
   //  Implementation of the SAX DTDHandler interface
   // -----------------------------------------------------------------------
   void notationDecl(const XMLCh* const name, const XMLCh* const publicId,
-       const XMLCh* const systemId);
+       const XMLCh* const systemId) override;
 
   void unparsedEntityDecl(const XMLCh* const name,
     const XMLCh* const publicId, const XMLCh* const systemId,
-    const XMLCh* const notationName);
-
+    const XMLCh* const notationName) override;
 };
 #endif

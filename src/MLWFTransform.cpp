@@ -338,7 +338,7 @@ double MLWFTransform::spread2(int i, int j) const
 ////////////////////////////////////////////////////////////////////////////////
 double MLWFTransform::spread2(int i) const
 {
-  assert(i>=0 & i<sd_.nst());
+  assert(i>=0 && i<sd_.nst());
   return spread2(i,0) + spread2(i,1) + spread2(i,2);
 }
 
@@ -391,18 +391,11 @@ void MLWFTransform::print(ostream& os) const
 
     os.setf(ios::fixed, ios::floatfield);
     os.setf(ios::right, ios::adjustfield);
-    os << "   <mlwf>\n"
-       << "     <center>  " << setprecision(8)
-       << setw(14) << ctr.x
-       << setw(14) << ctr.y
+    os << " <mlwf> <center>  " << setprecision(8)
+       << setw(14) << ctr.x << " "
+       << setw(14) << ctr.y << " "
        << setw(14) << ctr.z
-       << " </center>\n"
-       << "     <spread2> "
-       << setw(14) << spread2(i,0)
-       << setw(14) << spread2(i,1)
-       << setw(14) << spread2(i,2)
-       << " </spread2>\n"
-       << "   </mlwf>"
+       << " </center> </mlwf>"
        << endl;
   }
 }

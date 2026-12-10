@@ -3643,12 +3643,12 @@ int DoubleMatrix::signature(const valarray<int>& ipiv)
   int ntrans = 0;
   for ( int i = 0; i < mloc_; i++ )
   {
-    if ( ipiv[i] != iglobal(i) )
+    if ( ipiv[i] != iglobal(i) + 1 )
       ntrans++;
   }
   // accumulate total number of transpositions
   ctxt_.isum('c',1,1,&ntrans,1);
-  return 1 - 2 * ((m_ - ntrans)%2);
+  return (ntrans % 2 == 0) ? 1 : -1;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -3664,10 +3664,10 @@ int ComplexMatrix::signature(const valarray<int>& ipiv)
   int ntrans = 0;
   for ( int i = 0; i < mloc_; i++ )
   {
-    if ( ipiv[i] != iglobal(i) )
+    if ( ipiv[i] != iglobal(i) + 1 )
       ntrans++;
   }
   // accumulate total number of transpositions
   ctxt_.isum('c',1,1,&ntrans,1);
-  return 1 - 2 * ((m_ - ntrans)%2);
+  return (ntrans % 2 == 0) ? 1 : -1;
 }

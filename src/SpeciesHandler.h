@@ -43,23 +43,23 @@ class SpeciesHandler : public StructureHandler
 
   // Start of an element handled by SpeciesHandler
   virtual void startElement(const XMLCh* const uri,const XMLCh* const localname,
-      const XMLCh* const qname, const Attributes& attributes);
+      const XMLCh* const qname, const Attributes& attributes) override;
 
   // End of an element handled by SpeciesHandler
   virtual void endElement(const XMLCh* const uri, const XMLCh* const localname,
-      const XMLCh* const qname, std::string& content);
+      const XMLCh* const qname, std::string& content) override;
 
   // start a subHandler if possible
   virtual StructureHandler* startSubHandler(const XMLCh* const uri,
     const XMLCh* const localname, const XMLCh* const qname,
-    const Attributes& attributes);
+    const Attributes& attributes) override;
 
   // end subHandler
   virtual void endSubHandler(const XMLCh* const uri,
     const XMLCh* const localname, const XMLCh* const qname,
-    const StructureHandler* const subHandler);
+    const StructureHandler* const subHandler) override;
 
   SpeciesHandler(Species& sp);
-  ~SpeciesHandler();
+  ~SpeciesHandler() override;
 };
 #endif

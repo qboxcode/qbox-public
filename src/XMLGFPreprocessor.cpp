@@ -611,7 +611,8 @@ int XMLGFPreprocessor::process(const char* const uri,
   ////////////////////////////////////////////////////////////////////////////
   // Determine if this task starts and/or ends within a grid_function element
   ////////////////////////////////////////////////////////////////////////////
-  int start_within,end_within=0;
+  int start_within=0;
+  int end_within=0;
   if ( ctxt.onpe0() )
   {
     start_within = 0; // task 0 starts at the beginning of the XML file

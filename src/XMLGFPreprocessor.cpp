@@ -92,7 +92,7 @@ int XMLGFPreprocessor::process(const char* const uri,
            << uri << " size: " << statbuf.st_size << endl;
 
 #if DEBUG
-    cout << " process " << ctxt.mype() << " found file "
+    cout << " process " << rctxt.mype() << " found file "
          << uri << " size: " << statbuf.st_size << endl;
 #endif
 
@@ -108,18 +108,18 @@ int XMLGFPreprocessor::process(const char* const uri,
     infile = fopen(uri,"r");
     if ( !infile )
     {
-      cout << " process " << ctxt.mype() << " could not open file "
+      cout << " process " << rctxt.mype() << " could not open file "
            << uri << " for reading" << endl;
       return 1;
     }
 
     off_t sz = statbuf.st_size;
     // determine local size
-    off_t block_size = sz / ctxt.size();
+    off_t block_size = sz / rctxt.size();
     off_t local_size = block_size;
-    off_t max_local_size = local_size + sz % ctxt.size();
+    off_t max_local_size = local_size + sz % rctxt.size();
     // adjust local_size on last task
-    if ( ctxt.mype()==ctxt.size()-1 )
+    if ( rctxt.mype()==rctxt.size()-1 )
     {
       local_size = max_local_size;
     }
@@ -127,11 +127,11 @@ int XMLGFPreprocessor::process(const char* const uri,
     // use contiguous read buffer, to be copied later to a string
     char *rdbuf = new char[local_size];
 #if DEBUG
-    cout << ctxt.mype() << ": local_size: " << local_size << endl;
+    cout << rctxt.mype() << ": local_size: " << local_size << endl;
 #endif
 
     tm.start();
-    off_t offset = ctxt.mype()*block_size;
+    off_t offset = rctxt.mype()*block_size;
     int fseek_status = fseeko(infile,offset,SEEK_SET);
     if ( fseek_status != 0 )
     {
@@ -159,9 +159,10 @@ int XMLGFPreprocessor::process(const char* const uri,
     delete [] rdbuf;
 
     ctxt.barrier();
+    rctxt.barrier();
     tm.stop();
 
-    if ( ctxt.onpe0() )
+    if ( rctxt.onpe0() )
     {
       cout << " XMLGFPreprocessor: read time: " << tm.real() << endl;
       cout << " XMLGFPreprocessor: local read rate: "
@@ -494,6 +495,7 @@ int XMLGFPreprocessor::process(const char* const uri,
       buf.erase(0,xml_start);
 
     ctxt.barrier();
+    rctxt.barrier();
     tm.stop();
 
     if ( ctxt.onpe0() )
@@ -590,6 +592,7 @@ int XMLGFPreprocessor::process(const char* const uri,
     }
   }
 
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: tag fixing time: " << tm.real() << endl;
@@ -636,13 +639,15 @@ int XMLGFPreprocessor::process(const char* const uri,
       ( start_tag_found && end_tag_found && last_start > last_end ) );
   }
 
-  if ( rctxt.mype() < ctxt.size()-1 )
+  if ( rctxt.mype() < rctxt.size()-1 )
     rctxt.isend(1,1,&end_within,1,0,rctxt.mype()+1);
 
 #if DEBUG
   cout << rctxt.mype() << ": start_within=" << start_within
        << " end_within=" << end_within << endl;
 #endif
+
+  rctxt.barrier();
 
   ////////////////////////////////////////////////////////////////////////////
   // Determine intervals of characters to be processed
@@ -753,6 +758,7 @@ int XMLGFPreprocessor::process(const char* const uri,
   // cout << rctxt.mype() << ": igfmin=" << igfmin
   //      << " igfmax=" << igfmax << endl;
 
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: segment definition time: " << tm.real() << endl;
@@ -792,7 +798,7 @@ int XMLGFPreprocessor::process(const char* const uri,
     }
   }
 
-  if ( end_within && rctxt.mype() < ctxt.size()-1 )
+  if ( end_within && rctxt.mype() < rctxt.size()-1 )
   {
     rctxt.string_send(right_encoding,0,rctxt.mype()+1);
   }
@@ -1010,6 +1016,7 @@ int XMLGFPreprocessor::process(const char* const uri,
   }
 #endif
 
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: boundary adjustment time: "
@@ -1070,6 +1077,7 @@ int XMLGFPreprocessor::process(const char* const uri,
     }
   }
 
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: transcoding time: " << tm.real() << endl;
@@ -1082,6 +1090,7 @@ int XMLGFPreprocessor::process(const char* const uri,
   for ( int iseg = 0; iseg < seg_start.size(); iseg++ )
     xcdr.byteswap_double(dbuf[iseg].size(),&dbuf[iseg][0]);
 
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: byte swapping time: " << tm.real() << endl;
@@ -1395,6 +1404,7 @@ int XMLGFPreprocessor::process(const char* const uri,
     igfloc++;
   }
 
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: data redistribution time: "
@@ -1444,6 +1454,7 @@ int XMLGFPreprocessor::process(const char* const uri,
 #else
   xmlcontent = buf;
 #endif // USE_MPI
+  rctxt.barrier();
   tm.stop();
   if ( ctxt.onpe0() )
     cout << " XMLGFPreprocessor: XML compacting time: " << tm.real() << endl;
@@ -1469,6 +1480,7 @@ int XMLGFPreprocessor::process(const char* const uri,
   // end of program
 
   ctxt.barrier();
+  rctxt.barrier();
   ttm.stop();
   if ( ctxt.onpe0() )
   {
